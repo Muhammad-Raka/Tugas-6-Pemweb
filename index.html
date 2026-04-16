@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Muhammad Raka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0f3460;
+      --accent: #e94560;
+      --accent2: #16213e;
+      --bg: #f8faff;
+      --white: #ffffff;
+      --text: #2d2d2d;
+      --muted: #6c757d;
+      --card-bg: #ffffff;
+      --nav-bg: rgba(15,52,96,0.97);
+      --section-alt: #f0f4ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: var(--nav-bg);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+    }
+    .nav-logo {
+      font-size: 1.3rem; font-weight: 700; color: var(--white);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--nav-bg); padding: 1rem 2rem;
+      flex-direction: column; gap: 1rem; z-index: 998;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1rem; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+    /* ===== HERO ===== */
+    #beranda {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #1a1a2e 100%);
+      padding-top: 64px;
+      position: relative; overflow: hidden;
+    }
+    #beranda::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(233,69,96,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    #beranda::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(22,33,62,0.6) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-container {
+      max-width: 1100px; margin: 0 auto; padding: 4rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 3rem; width: 100%; position: relative; z-index: 1;
+    }
+    .hero-text { flex: 1; }
+    .hero-text .greeting {
+      font-size: 1.1rem; color: rgba(255,255,255,0.7);
+      font-weight: 400; margin-bottom: 0.5rem;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--white); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-text h1 span { color: var(--accent); }
+    .hero-roles {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .role-badge {
+      background: rgba(233,69,96,0.15); border: 1px solid rgba(233,69,96,0.4);
+      color: #ff8fa3; padding: 0.3rem 0.9rem;
+      border-radius: 20px; font-size: 0.82rem; font-weight: 500;
+    }
+    .hero-text p {
+      color: rgba(255,255,255,0.75); font-size: 0.95rem;
+      line-height: 1.75; margin-bottom: 2rem; max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.7rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: all 0.25s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: white;
+      box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+    }
+    .btn-primary:hover { background: #c73652; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+    .hero-img {
+      flex: 0 0 320px; display: flex; justify-content: center; align-items: center;
+    }
+    .hero-img-wrapper {
+      width: 280px; height: 280px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #0f3460);
+      padding: 4px; box-shadow: 0 0 60px rgba(233,69,96,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img-wrapper img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      background: #1a1a2e;
+    }
+    .hero-img-placeholder {
+      width: 272px; height: 272px; border-radius: 50%;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem;
+    }
+    .hero-img-placeholder i { font-size: 5rem; color: rgba(255,255,255,0.2); }
+    .hero-img-placeholder span { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700; color: var(--primary);
+      position: relative; display: inline-block;
+      padding-bottom: 0.6rem;
+    }
+    .section-header h2::after {
+      content: ''; position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 3px;
+      background: var(--accent); border-radius: 2px;
+    }
+    .section-header p { color: var(--muted); margin-top: 0.8rem; font-size: 0.95rem; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--section-alt); }
+    .about-grid {
+      display: grid; grid-template-columns: 300px 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .about-img-wrap {
+      display: flex; justify-content: center;
+    }
+    .about-img-inner {
+      width: 260px; height: 300px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 4px;
+      box-shadow: 8px 8px 0 var(--accent);
+    }
+    .about-img-inner img {
+      width: 100%; height: 100%; border-radius: 18px; object-fit: cover;
+      background: #dde8ff;
+    }
+    .about-img-placeholder {
+      width: 100%; height: 100%; border-radius: 18px;
+      background: #dde8ff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .about-img-placeholder i { font-size: 4rem; color: #a0b4d6; }
+    .about-text h3 { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; }
+    .about-text p { color: #555; line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-info { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
+    .info-item { display: flex; align-items: center; gap: 0.6rem; }
+    .info-item i { color: var(--accent); width: 20px; }
+    .info-item span { color: #555; font-size: 0.9rem; }
+
+    /* ===== SKILLS ===== */
+    #skills { background: var(--white); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--bg); border: 1px solid #e5eaf5;
+      border-radius: 16px; padding: 1.5rem 1rem;
+      text-align: center; transition: all 0.3s;
+      cursor: default;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(15,52,96,0.12);
+      border-color: var(--accent);
+    }
+    .skill-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, #e8f0ff, #f0e8ff);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.8rem; font-size: 1.6rem;
+    }
+    .skill-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--primary); margin-bottom: 0.3rem; }
+    .skill-level {
+      font-size: 0.72rem; color: var(--muted);
+      background: #f0f4ff; border-radius: 20px;
+      padding: 0.15rem 0.6rem; display: inline-block;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    #portofolio { background: var(--section-alt); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.8rem;
+    }
+    .porto-card {
+      background: var(--card-bg);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+    .porto-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(15,52,96,0.15); }
+    .porto-img {
+      width: 100%; height: 200px; object-fit: cover;
+      background: linear-gradient(135deg, #dde8ff, #e8ddff);
+      display: block;
+    }
+    .porto-img-placeholder {
+      width: 100%; height: 200px;
+      background: linear-gradient(135deg, #dde8ff, #e8ddff);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .porto-img-placeholder i { font-size: 3rem; color: #8fa8cc; }
+    .porto-body { padding: 1.2rem 1.4rem; }
+    .porto-body h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
+    .porto-category { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; }
+    .porto-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag {
+      background: #f0f4ff; color: var(--primary);
+      padding: 0.2rem 0.7rem; border-radius: 20px;
+      font-size: 0.74rem; font-weight: 500;
+    }
+    .porto-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--accent); font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; transition: gap 0.2s;
+    }
+    .porto-link:hover { gap: 0.7rem; }
+
+    /* ===== CERTIFICATIONS ===== */
+    #certificate { background: var(--white); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: all 0.3s; cursor: pointer;
+    }
+    .cert-card:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(0,0,0,0.16); }
+    .cert-card img {
+      width: 100%; height: 140px; object-fit: cover;
+      display: block; background: #dde8ff;
+    }
+    .cert-placeholder {
+      width: 100%; height: 140px;
+      background: linear-gradient(135deg, #dde8ff, #d0f0e8);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .cert-placeholder i { font-size: 2rem; color: #8fa8cc; }
+    .cert-placeholder span { font-size: 0.7rem; color: #8fa8cc; font-weight: 500; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--section-alt); }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 3rem; align-items: start;
+    }
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 0.7rem; }
+    .contact-info p { color: #555; font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-item-text span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .contact-item-text strong { font-size: 0.92rem; color: var(--text); }
+    .social-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1rem; transition: all 0.25s;
+    }
+    .social-link:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .contact-form { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--primary); margin-bottom: 0.4rem; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1.5px solid #e5eaf5; border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      color: var(--text); outline: none; transition: border 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--primary); }
+    .form-group textarea { height: 130px; resize: vertical; }
+    .btn-submit {
+      width: 100%; background: var(--accent); color: white;
+      border: none; padding: 0.85rem;
+      border-radius: 10px; font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-submit:hover { background: #c73652; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233,69,96,0.35); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--primary); color: rgba(255,255,255,0.7);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.3s; }
+    .fade-up-3 { animation-delay: 0.5s; }
+    .fade-up-4 { animation-delay: 0.7s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .floating { animation: float 4s ease-in-out infinite; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { margin-bottom: 1rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .hero-img { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">My<span>Portfolio</span></a>
+  <ul class="nav-links">
+    <li><a href="#beranda">Beranda</a></li>
+    <li><a href="#about">Tentang Saya</a></li>
+    <li><a href="#skills">Keterampilan</a></li>
+    <li><a href="#portofolio">Portofolio</a></li>
+    <li><a href="#certificate">Sertifikasi</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#beranda" onclick="closeMenu()">Beranda</a>
+  <a href="#about" onclick="closeMenu()">Tentang Saya</a>
+  <a href="#skills" onclick="closeMenu()">Keterampilan</a>
+  <a href="#portofolio" onclick="closeMenu()">Portofolio</a>
+  <a href="#certificate" onclick="closeMenu()">Sertifikasi</a>
+  <a href="#contact" onclick="closeMenu()">Kontak</a>
+</div>
+
+<!-- HERO -->
+<section id="beranda">
+  <div class="hero-container">
+    <div class="hero-text">
+      <p class="greeting fade-up fade-up-1">👋 Hallo, saya</p>
+      <h1 class="fade-up fade-up-2">Muhammad <span>Raka</span></h1>
+      <div class="hero-roles fade-up fade-up-2">
+        <span class="role-badge">Graphic Designer</span>
+        <span class="role-badge">Game Developer</span>
+        <span class="role-badge">Software Engineer</span>
+        <span class="role-badge">UI/UX Designer</span>
+      </div>
+      <p class="fade-up fade-up-3">
+        Saya adalah Mahasiswa Ubhara Jaya Semester 4 Prodi Ilmu Komputer, yang sedang membuat project ini yaitu Pelajaran Pemrograman Web.
+      </p>
+      <div class="hero-btns fade-up fade-up-4">
+        <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Kontak Saya</a>
+        <a href="CV MUHAMMAD RAKA.pdf" class="btn btn-outline"><i class="fas fa-file-alt"></i> Curriculum Vitae</a>
+      </div>
+    </div>
+    <div class="hero-img floating">
+      <div class="hero-img-wrapper">
+        <img src="fotopp.jpeg" alt="Foto Saya">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Tentang Saya</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-inner">
+          <div class="about-img-placeholder">
+           <img src="myfoto.jpeg" alt="Foto About">
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>Hallo, saya Muhammad Raka</h3>
+        <p>
+          Saya seorang Designer dan juga Game Developer, mampu bekerja secara individu
+          maupun berkolaborasi bersama tim, bekerja dengan cepat dan terorganisir.
+          Aktif dalam berorganisasi sosial keremajaan saat ini.
+        </p>
+        <p>
+          Berpengalaman Internship selama 1 bulan, berhasil membuat sebuah Web Topup Game saya sendiri
+          menggunakan Bahasa Pemrograman Dasar. Terampil dalam pengoperasian Microsoft Office,
+          MySQL, UI/UX Design, HTML dan CSS serta JS.
+        </p>
+        <p>
+          Saya juga dapat membantu Anda, jika Anda memiliki proyek perangkat lunak dan
+          situs web untuk keperluan bisnis. Hubungi saya dan akan segera diproses.
+        </p>
+        <div class="about-info">
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>Kota Bekasi, Indonesia</span></div>
+          <div class="info-item"><i class="fas fa-phone"></i><span>0896-6893-4792</span></div>
+          <div class="info-item"><i class="fas fa-envelope"></i><span>muhammadraka7193@gmail.com</span></div>
+          <div class="info-item"><i class="fab fa-instagram"></i><span>@mhmmdrakak</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Keterampilan</h2>
+      <p>Berikut ini adalah beberapa keterampilan yang saya miliki</p>
+    </div>
+    <div class="skills-grid">
+      <!-- Advanced -->
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#fff0e8,#ffe8e8)">🖥️</div>
+        <h4>Microsoft Office</h4>
+        <span class="skill-level">Tingkat Pemula</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#e8f0ff,#dde8ff)">🎨</div>
+        <h4>Alight Motion</h4>
+        <span class="skill-level">Tingkat Menengah</span>
+      </div>
+      <!-- Intermediate -->
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#fff0e0,#ffe0c0)">🌐</div>
+        <h4>HTML</h4>
+        <span class="skill-level">Tingkat Menengah</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#e0f0ff,#c0e0ff)">💅</div>
+        <h4>CSS</h4>
+        <span class="skill-level">Tingkat Menengah</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#fff8e0,#fff0b0)">⚡</div>
+        <h4>Javascript</h4>
+        <span class="skill-level">Tingkat Menengah</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#e8fff0,#d0ffe0)">🗄️</div>
+        <h4>MySQL</h4>
+        <span class="skill-level">Tingkat Menengah</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:linear-gradient(135deg,#e8e8ff,#d0d0ff)">🅱️</div>
+        <h4>Bootstrap</h4>
+        <span class="skill-level">Tingkat Menengah</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portofolio">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Project</h2>
+      <p>Berikut ini adalah beberapa project yang pernah saya buat</p>
+    </div>
+    <div class="portfolio-grid">
+
+      <div class="porto-card">
+        <div class="porto-img-placeholder"><i class="fas fa-utensils"></i></div>
+        <div class="porto-body">
+          <div class="porto-category">Tugas Pemrograman Web Pertemuan 2</div>
+          <h3>Portofolio Bertema Kampus Ubhara Jaya</h3>
+          <div class="porto-tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span>
+          </div>
+          <a href="t1.html" class="porto-link">Lihat <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="porto-card">
+        <div class="porto-img-placeholder"><i class="fas fa-briefcase"></i></div>
+        <div class="porto-body">
+          <div class="porto-category">Tugas Pemrograman Web Pertemuan 3</div>
+          <h3>Form Identitas Mahasiswa</h3>
+          <div class="porto-tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Javascript</span>
+          </div>
+          <a href="https://muhammad-raka.github.io/Praktikum-3-Pemrograman-Web/" class="porto-link">Lihat <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="porto-card">
+        <div class="porto-img-placeholder"><i class="fas fa-chart-line"></i></div>
+        <div class="porto-body">
+          <div class="porto-category">Tugas Pemrograman Web Pertemuan 4</div>
+          <h3>Saklar Lampu on/off</h3>
+          <div class="porto-tags">
+            <span class="tag">HTML</span>
+          </div>
+          <a href="https://muhammad-raka.github.io/Tugas-4-PemWeb/?authuser=0" class="porto-link">Lihat <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="porto-card">
+        <div class="porto-img-placeholder"><i class="fas fa-bug"></i></div>
+        <div class="porto-body">
+          <div class="porto-category">Tugas Pemrograman Web Pertemuan 5</div>
+          <h3>Form Mahasiswa Berbasis library PDF</h3>
+          <div class="porto-tags">
+            <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">library PDF</span>
+          </div>
+          <a href="https://github.com/Muhammad-Raka/tugas-5-formpendaf" class="porto-link">Lihat <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="porto-card">
+        <div class="porto-img-placeholder"><i class="fas fa-server"></i></div>
+        <div class="porto-body">
+          <div class="porto-category">Tugas Pemrograman Web Pertemuan 6</div>
+          <h3>Portofolio Pribadi</h3>
+          <div class="porto-tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Javascript</span><span class="tag">Bootstrap</span>
+          </div>
+          <a href="#" class="porto-link">Lihat <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="porto-card">
+        <div class="porto-img-placeholder"><i class="fas fa-flask"></i></div>
+        <div class="porto-body">
+          <div class="porto-category">Project Pribadi</div>
+          <h3>Web Aplikasi Premium</h3>
+          <div class="porto-tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Javascript</span>
+          </div>
+          <a href="https://muhammad-raka.github.io/toko-premium/" class="porto-link">Lihat <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certificate">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Tampilan Project</h2>
+      <p>Berikut ini adalah beberapa Peoject yang pernah saya kerjakan</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-placeholder"><img = src="webtopuo.png"></i><span></span></div></div>
+      <div class="cert-card"><div class="cert-placeholder"><img = src="formpdf.png"></i><span></span></div></div>
+      <div class="cert-card"><div class="cert-placeholder"><img = src="saklar.png"></i><span></span></div></div>
+      <div class="cert-card"><div class="cert-placeholder"><img = src="learncss.png"></i><span></span></div></div>
+      <div class="cert-card"><div class="cert-placeholder"><img = src="portoubj.png"></i><span></span></div></div>
+      <div class="cert-card"><div class="cert-placeholder"><img = src="portoprib.png"></i><span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Contact</h2>
+      <p>Jika Anda memiliki project bisnis, silahkan hubungi saya</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Anda dapat menghubungi saya</h3>
+        <p>Siap membantu Anda membangun solusi digital yang tepat untuk bisnis Anda.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div class="contact-item-text"><span>Instagram</span><strong>@mhmmdrakak</strong></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-item-text"><span>WhatsApp</span><strong>0896-6893-4792</strong></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-item-text"><span>Email</span><strong>muhammadraka7193@gmail.com</strong></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-item-text"><span>Lokasi</span><strong>Kota Bekasi, Indonesia</strong></div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/mhmmdrakak?igsh=dTI3endmN3NzZWh0&utm_source=qr" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@matchaclp?is_from_webapp=1&sender_device=pc" class="social-link"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.youtube.com/@rchyie" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="https://api.whatsapp.com/send/?phone=%2B6289668934792&text&type=phone_number&app_absent=0" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Nama</label>
+          <input type="text" placeholder="Nama lengkap Anda"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@contoh.com"/>
+        </div>
+        <div class="form-group">
+          <label>No. Telepon / HP</label>
+          <input type="tel" placeholder="0812-xxxx-xxxx"/>
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea placeholder="Tulis pesan Anda di sini..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit(event)">
+          <i class="fas fa-paper-plane"></i> Kirim Pesan
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Created by <a href="#">Muhammad Raka</a> • Copyright &copy; 2026</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#e94560' : '';
+      a.style.borderBottomColor = a.getAttribute('href') === '#' + current ? '#e94560' : 'transparent';
+    });
+  });
+
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.skill-card, .porto-card, .cert-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'treY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.innerHTML = '<i class="fas fa-check"></i> Pesan Terkirim!';
+    btn.style.background = '#28a745';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pesan';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
